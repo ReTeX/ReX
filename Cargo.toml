@@ -11,8 +11,7 @@ edition = '2018'
 [dependencies]
 stix2 = { path = "fonts/stix2" }
 font_types = {path = "fonts/types" }
-static_map = "0.2.0-beta"
-static_map_macros = "0.2.0-beta"
+phf = { version = "0.13", features = ["macros"] }
 serde_derive = "1.0"
 serde = "1.0"
 env_logger = "0.7"

@@ -10,7 +10,7 @@ use crate::parser::nodes::{ParseNode, Radical, MathStyle, GenFraction, Rule, Bar
 use crate::parser::color::RGBA;
 use crate::error::{Error, Result};
 
-use static_map;
+use phf;
 
 
 macro_rules! sym {
@@ -66,8 +66,8 @@ impl Command {
 }
 
 
-pub static COMMANDS: static_map::Map<&'static str, Command> = static_map! {
-    Default: Command::Radical,
+pub static COMMANDS: phf::Map<&'static str, Command> = phf_map! {
+    // Default: Command::Radical,
 
     // Fraction commands
     "frac"   => Command::Fraction(None, None, BarThickness::Default, MathStyle::NoChange),

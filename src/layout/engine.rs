@@ -17,6 +17,12 @@ use crate::parser::nodes::{BarThickness, MathStyle, ParseNode, Accent, Delimited
                     Scripts, Stack};
 use crate::environments::Array;
 
+use font_types::FixedPoint;
+
+const NULL_DELIMITER_SPACE: FixedPoint = FixedPoint { bits: 1 };
+const DELIMITER_FACTOR: FixedPoint = FixedPoint { bits: 1 };
+const DELIMITER_SHORT_FALL: FixedPoint = FixedPoint { bits: 1 };
+
 /// Entry point to our recursive algorithm
 pub fn layout(nodes: &[ParseNode], config: LayoutSettings) -> Layout {
     layout_recurse(nodes, config, AtomType::Transparent)

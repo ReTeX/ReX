@@ -1,4 +1,4 @@
-use static_map;
+use phf;
 
 #[derive(Serialize, Deserialize)]
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
@@ -10,8 +10,8 @@ impl RGBA {
     }
 }
 
-pub static COLOR_MAP: static_map::Map<&'static str, RGBA> = static_map! {
-    Default: RGBA(0x00,0x00,0x00,0xff),
+pub static COLOR_MAP: phf::Map<&'static str, RGBA> = phf_map! {
+    // Default: RGBA(0x00,0x00,0x00,0xff),
     "black" => RGBA(0x00,0x00,0x00,0xff),
     "silver" => RGBA(0xc0,0xc0,0xc0,0xff),
     "gray" => RGBA(0x80,0x80,0x80,0xff),

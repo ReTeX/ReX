@@ -6,11 +6,10 @@
 //
 // FIXME: We should probably use the official unicode standards source.
 
-use static_map;
+use phf::{Map, phf_map};
 use font_types::{Symbol, AtomType};
 
-pub static SYMBOLS: static_map::Map<&'static str, Symbol> = static_map! {
-    Default: Symbol { unicode: 0x00, atom_type: AtomType::Accent },
+pub static SYMBOLS: Map<&'static str, Symbol> = phf_map! {
     // unicode-math.dtx command table
     "mathexclam" => Symbol { unicode: 0x21, atom_type: AtomType::Close }, // 33
     "mathoctothorpe" => Symbol { unicode: 0x23, atom_type: AtomType::Ordinal }, // 35
@@ -651,7 +650,7 @@ pub static SYMBOLS: static_map::Map<&'static str, Symbol> = static_map! {
     "varcarriagereturn" => Symbol { unicode: 0x23CE, atom_type: AtomType::Ordinal }, // 9166
     "overparen" => Symbol { unicode: 0x23DC, atom_type: AtomType::Over }, // 9180
     "underparen" => Symbol { unicode: 0x23DD, atom_type: AtomType::Under }, // 9181
-    "overbrace" => Symbol { unicode: 0x23DE, atom_type: AtomType::Accent }, // 9182
+    "overbrace" => Symbol { unicode: 0x23DE, atom_type: AtomType::Over }, // 9182
     "underbrace" => Symbol { unicode: 0x23DF, atom_type: AtomType::Under }, // 9183
     "obrbrak" => Symbol { unicode: 0x23E0, atom_type: AtomType::Ordinal }, // 9184
     "ubrbrak" => Symbol { unicode: 0x23E1, atom_type: AtomType::Ordinal }, // 9185
@@ -2497,42 +2496,5 @@ pub static SYMBOLS: static_map::Map<&'static str, Symbol> = static_map! {
     "chi" => Symbol { unicode: 0x3C7, atom_type: AtomType::Alpha }, // 967
     "psi" => Symbol { unicode: 0x3C8, atom_type: AtomType::Alpha }, // 968
     "omega" => Symbol { unicode: 0x3C9, atom_type: AtomType::Alpha }, // 969
-
-    "varphi" => Symbol { unicode: 0x3C6, atom_type: AtomType::Alpha }, // Unicode: 0x3C6, curly or open small phi, greek
-    "varsigma" => Symbol { unicode: 0x3C2, atom_type: AtomType::Alpha }, // Unicode: 0x3C2, terminal sigma, greek
-    "varbeta" => Symbol { unicode: 0x3D0, atom_type: AtomType::Alpha }, // Unicode: 0x3D0, rounded small beta, greek
-    "vartheta" => Symbol { unicode: 0x3D1, atom_type: AtomType::Alpha }, // Unicode: 0x3D1, /vartheta - curly or open theta
-    "varpi" => Symbol { unicode: 0x3D6, atom_type: AtomType::Alpha }, // Unicode: 0x3D6, rounded small pi (pomega), greek
-    "varkappa" => Symbol { unicode: 0x3F0, atom_type: AtomType::Alpha }, // Unicode: 0x3F0, rounded small kappa, greek
-    "varrho" => Symbol { unicode: 0x3F1, atom_type: AtomType::Alpha }, // Unicode: 0x3F1, rounded small rho, greek
-    "varTheta" => Symbol { unicode: 0x3F4, atom_type: AtomType::Alpha }, // Unicode: 0x3F4, greek capital theta symbol
-    "varepsilon" => Symbol { unicode: 0x3F5, atom_type: AtomType::Alpha }, // Unicode: 0x3F5, greek lunate epsilon symbol
-    "to" => Symbol { unicode: 0x2192, atom_type: AtomType::Relation }, // Unicode: 0x2192, /rightarrow /to a: rightward arrow
-
-    // Symbol escape shim
-    "{" => Symbol { unicode: 0x7B, atom_type: AtomType::Open }, // 123
-    "}" => Symbol { unicode: 0x7D, atom_type: AtomType::Close }, // 125
-    "%" => Symbol { unicode: 0x25, atom_type: AtomType::Ordinal }, // 37
-    "&" => Symbol { unicode: 0x26, atom_type: AtomType::Ordinal }, // 38
-    "$" => Symbol { unicode: 0x24, atom_type: AtomType::Ordinal }, // 36
-    "#" => Symbol { unicode: 0x23, atom_type: AtomType::Ordinal }, // 35
-
-    // Accents shim
-    "`" => Symbol { unicode: 0x300, atom_type: AtomType::Accent }, // 768
-    "'" => Symbol { unicode: 0x301, atom_type: AtomType::Accent }, // 769
-    "^" => Symbol { unicode: 0x302, atom_type: AtomType::Accent }, // 770
-    "\"" => Symbol { unicode: 0x308, atom_type: AtomType::Accent }, // 776
-    "~" => Symbol { unicode: 0x303, atom_type: AtomType::Accent }, // 771
-    "." => Symbol { unicode: 0x307, atom_type: AtomType::Accent }, // 775 
-
-    // Binary operators shim
-    "circ" => Symbol { unicode: 0x2218, atom_type: AtomType::Binary }, // 8728
-    "bullet" => Symbol { unicode: 0x2219, atom_type: AtomType::Binary }, // 8729
-    "diamond" => Symbol { unicode: 0x22C4, atom_type: AtomType::Binary }, // 8900
-
-    // dots shim
-    "cdots" => Symbol { unicode: 0x22EF, atom_type: AtomType::Alpha }, // 8943
-
-    // Misc symbols shim
-    "|" => Symbol { unicode: 0x2016, atom_type: AtomType::Fence }, // 8214
+    // _ => Symbol { unicode: 0x00, atom_type: AtomType::Accent },
 };
