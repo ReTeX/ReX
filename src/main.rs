@@ -1,7 +1,3 @@
-extern crate log;
-extern crate env_logger;
-extern crate rex;
-
 use rex::*;
 
 fn main() {
